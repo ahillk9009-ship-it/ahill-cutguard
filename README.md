@@ -4,11 +4,11 @@
 
 한국어 숏폼 편집을 위한 로컬 영상·자막 검수 도구입니다. 짧은 컷, 검은 화면, 정지 구간과 SRT 타이밍·읽기 속도 문제를 찾아 근거 이미지와 함께 검토 후보로 보여줍니다. 원본 영상은 변경하지 않으며, 자동 오류 확정·자동 수정 도구가 아닙니다.
 
-[Download v0.2.2 alpha](https://github.com/ahillk9009-ship-it/ahill-cutguard/releases/tag/v0.2.2) · [한국어 시작 안내](QUICKSTART_KO.md)
+[Download v0.2.3 alpha](https://github.com/ahillk9009-ship-it/ahill-cutguard/releases/tag/v0.2.3) · [한국어 시작 안내](QUICKSTART_KO.md)
 
 CutGuard turns suspicious video segments into time-coded review candidates, with before/during/after images, a portable Korean HTML report, JSON and generic CSV markers. Built for short-form editors who need to inspect stray cuts, black frames, freezes, and subtitle timing/reading problems.
 
-**Status: v0.2.2 alpha.** Rule-based inspection, not an AI model or automatic editor. It never edits source media, calls a paid API, or uploads your footage. No Python runtime dependencies; video checks require an external FFmpeg installation.
+**Status: v0.2.3 alpha.** Rule-based inspection, not an AI model or automatic editor. It never edits source media, calls a paid API, or uploads your footage. No Python runtime dependencies; video checks require an external FFmpeg installation.
 
 [한국어 시작 안내](QUICKSTART_KO.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](docs/VALIDATION.md) · [Roadmap](docs/ROADMAP.md)
 
@@ -63,7 +63,7 @@ SRT input supports UTF-8/BOM and CP949 fallback. Normalize Korean text to NFC fo
 
 Existing output paths are rejected rather than overwritten. Evidence is limited to the first 24 visual findings by default (3 frames per finding); all findings remain in JSON/HTML. Reports may contain sensitive source frames and file names.
 
-Unreleased display fix: newly rendered HTML uses the report's recorded version in both the header and footer. The published v0.2.2 source still has a fixed `0.1` header label; its footer records the report version. This display fix does not change report IDs, findings or review JSON, and does not rewrite existing reports.
+Report header fix (0.2.3): newly rendered HTML uses the report's recorded version in both the header and footer. Reports rendered by v0.2.2 and earlier showed a fixed `0.1` in the header while the footer recorded the report version. This display fix does not change report IDs, findings or review JSON, and does not rewrite existing reports.
 
 ## CLI examples
 
@@ -134,7 +134,7 @@ python -m cutguard compare examples/faulty-v020/report.json examples/clean-v020/
 
 Finding indices are zero-based. The comparison returns remaining, no_longer_detected and newly_detected items with a configurable time tolerance. It rejects different detector settings or video/subtitle check scopes. It does not align shifted edits or prove repair. Reviews are not carried across reports. Outputs must be new files.
 
-Current verification and publication assessment: [docs/RELEASE_VERIFICATION_KO.md](docs/RELEASE_VERIFICATION_KO.md). v0.2.2 is an experimental public alpha distributed as a GitHub pre-release, not a production reliability claim. No PyPI publication or bundled Windows executable is provided.
+Current verification and publication assessment: [docs/RELEASE_VERIFICATION_KO.md](docs/RELEASE_VERIFICATION_KO.md). v0.2.3 is an experimental public alpha distributed as a GitHub pre-release, not a production reliability claim. No PyPI publication or bundled Windows executable is provided.
 
 ## Installation diagnosis (0.2.1)
 

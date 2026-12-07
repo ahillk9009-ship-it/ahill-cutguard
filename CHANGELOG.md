@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.3 — 2026-12-07
 
-- Use the report's recorded version in the HTML header, matching the footer instead of displaying a fixed `0.1`. Existing reports and review JSON are unchanged.
+- Use the report's recorded version in the HTML header, matching the footer instead of displaying a fixed `0.1`. Existing reports and review JSON are unchanged. ([#2](https://github.com/ahillk9009-ship-it/ahill-cutguard/pull/2))
 
 ## 0.2.2 — 2026-09-17
 
